@@ -1,0 +1,19 @@
+theme = Gruvbox Material Dark
+
+# window
+window-padding-balance = true
+window-padding-color = extend
+window-padding-x = 0
+window-padding-y = 0
+
+# font
+font-family = Lilex
+font-size = 13
+font-style = Medium
+adjust-cell-height = 13%
+
+# cursor
+shell-integration-features = no-cursor
+cursor-style-blink = false
+adjust-cursor-thickness = 2
+custom-shader = shaders/cursor_tail.glsl
