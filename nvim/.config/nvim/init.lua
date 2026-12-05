@@ -33,14 +33,14 @@ local recording_group = vim.api.nvim_create_augroup("ShowCmdlineWhenRecording", 
 vim.api.nvim_create_autocmd("RecordingEnter", {
 	group = recording_group,
 	callback = function()
-		vim.opt.cmdheight = 1
+		vim.o.cmdheight = 1
 	end,
 })
 vim.api.nvim_create_autocmd("RecordingLeave", {
 	group = recording_group,
 	callback = function()
 		vim.defer_fn(function()
-			vim.opt.cmdheight = 0
+			vim.o.cmdheight = 0
 		end, 50)
 	end,
 })
