@@ -1,0 +1,7 @@
+[dotfiles]
+"~/.zshrc" = ".zshrc"
+"~/.zsh_plugins.txt" = ".zsh_plugins.txt"
+"~/.config/mise" = ".config/mise"
+"~/.config/nvim" = ".config/nvim"
+"~/.config/ghostty" = ".config/ghostty"
+"~/.config/kitty" = ".config/kitty"

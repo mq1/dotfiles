@@ -1,0 +1,15 @@
+[tools]
+fd = "latest"
+fzf = "latest"
+lazygit = "latest"
+lua-language-server = "latest"
+neovim = "latest"
+ripgrep = "latest"
+shfmt = "latest"
+stylua = "latest"
+taplo = "latest"
+tealdeer = "latest"
+tree-sitter = "latest"
+
+[settings]
+dotfiles.root = "~/dotfiles"
