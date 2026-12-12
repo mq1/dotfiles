@@ -10,6 +10,7 @@ stylua = "latest"
 taplo = "latest"
 tealdeer = "latest"
 tree-sitter = "latest"
+mole = { version = "latest", os = ["macos"] }
 
 [settings]
 dotfiles.root = "~/dotfiles"
