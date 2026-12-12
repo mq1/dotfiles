@@ -117,15 +117,15 @@ vim.schedule(function()
 		},
 	})
 
-	vim.lsp.enable({ "lua_ls", "rust_analyzer" })
-	vim.lsp.inlay_hint.enable()
-	vim.diagnostic.config({ virtual_text = true })
-
 	require("blink.cmp").setup({
 		signature = {
 			enabled = true,
 		},
 	})
+
+	vim.lsp.enable({ "lua_ls", "rust_analyzer" })
+	vim.lsp.inlay_hint.enable()
+	vim.diagnostic.config({ virtual_text = true })
 
 	require("conform").setup({
 		formatters_by_ft = {
