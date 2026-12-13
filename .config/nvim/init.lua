@@ -52,8 +52,16 @@ end
 -- Autocmds
 do
 	-- Show cmdline when recording
-	vim.cmd("autocmd RecordingEnter * set cmdheight=1")
-	vim.cmd("autocmd RecordingLeave * set cmdheight=0")
+	vim.api.nvim_create_autocmd("RecordingEnter", {
+		callback = function()
+			vim.o.cmdheight = 1
+		end,
+	})
+	vim.api.nvim_create_autocmd("RecordingLeave", {
+		callback = function()
+			vim.o.cmdheight = 0
+		end,
+	})
 end
 
 -- Plugins (eager)
