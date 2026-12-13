@@ -1,3 +1,7 @@
+[settings]
+dotfiles.root = "~/dotfiles"
+minimum_release_age = "0s"
+
 [tools]
 fd = "latest"
 fzf = "latest"
@@ -11,6 +15,3 @@ taplo = "latest"
 tealdeer = "latest"
 tree-sitter = "latest"
 mole = { version = "latest", os = ["macos"] }
-
-[settings]
-dotfiles.root = "~/dotfiles"
