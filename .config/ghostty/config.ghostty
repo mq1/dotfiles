@@ -7,9 +7,9 @@ window-padding-x = 0
 window-padding-y = 0
 
 # font
-font-family = Atkinson Hyperlegible Mono
+font-family = Ioskeley Mono Term
 font-size = 13
-adjust-cell-height = 24%
+adjust-cell-height = 15%
 
 # cursor
 shell-integration-features = no-cursor
