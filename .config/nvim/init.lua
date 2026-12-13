@@ -103,26 +103,7 @@ vim.schedule(function()
 	}, { confirm = false })
 
 	require("arborist").setup({
-		prefer_wasm = false,
-		automatic_install = false,
 		install_popular = false,
-		ensure_installed = {
-			-- config
-			"json",
-			"toml",
-			"yaml",
-
-			-- langs
-			"rust",
-			"lua",
-			"bash",
-			"zsh",
-
-			-- web
-			"html",
-			"css",
-			"javascript",
-		},
 	})
 
 	require("blink.cmp").setup({
