@@ -5,9 +5,6 @@ vim.loader.enable()
 do
 	vim.g.mapleader = " " -- Set leader key to space
 	vim.g.maplocalleader = " " -- Set local leader key to space
-	vim.g.loaded_netrw = 1 -- Explicitly disable netrw
-	vim.g.loaded_netrwPlugin = 1 -- Explicitly disable netrw
-	vim.g.loaded_nvim_dir_plugin = 1 -- Explicitly disable dir plugin
 
 	vim.o.number = true -- Show current line number
 	vim.o.relativenumber = true -- Show relative line numbers
