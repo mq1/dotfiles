@@ -100,6 +100,10 @@ vim.schedule(function()
 		"https://github.com/folke/which-key.nvim",
 	}, { confirm = false })
 
+	require("snacks").setup({
+		indent = { chunk = { enabled = true } },
+	})
+
 	Snacks.indent.enable()
 
 	require("arborist").setup({
