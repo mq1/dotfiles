@@ -36,14 +36,14 @@ do
 	vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", { desc = "Clear highlights on search" })
 	vim.keymap.set("n", "<Leader><Leader>", "<C-^>", { desc = "Alternate buffer" })
 
-	-- mini
-	vim.keymap.set("n", "<Leader>f", "<Cmd>Pick files<CR>", { desc = "Find file" })
-	vim.keymap.set("n", "<Leader>b", "<Cmd>Pick buffers<CR>", { desc = "Find buffer" })
-	vim.keymap.set("n", "<Leader>g", "<Cmd>Pick grep_live<CR>", { desc = "Find text" })
-	vim.keymap.set("n", "<Leader>d", "<Cmd>Pick diagnostic<CR>", { desc = "Diagnostics" })
-
 	-- oil
 	vim.keymap.set("n", "-", "<Cmd>Oil<CR>", { desc = "Explore files" })
+
+	-- snacks
+	vim.keymap.set("n", "<Leader>f", "<Cmd>lua Snacks.picker.files()<CR>", { desc = "Find file" })
+	vim.keymap.set("n", "<Leader>b", "<Cmd>lua Snacks.picker.buffers()<CR>", { desc = "Find buffer" })
+	vim.keymap.set("n", "<Leader>g", "<Cmd>lua Snacks.picker.grep()<CR>", { desc = "Find text" })
+	vim.keymap.set("n", "<Leader>d", "<Cmd>lua Snacks.picker.diagnostics()<CR>", { desc = "Diagnostics" })
 end
 
 -- Autocmds
@@ -64,13 +64,16 @@ end
 -- Plugins (eager)
 do
 	vim.pack.add({
-		"https://github.com/sainnhe/gruvbox-material",
+		"https://github.com/webhooked/kanso.nvim",
 		"https://github.com/nvim-mini/mini.nvim",
 		"https://github.com/stevearc/oil.nvim",
 	}, { confirm = false })
 
-	vim.g.gruvbox_material_better_performance = 1
-	vim.cmd.colorscheme("gruvbox-material")
+	require("kanso").setup({
+		background = { dark = "mist" },
+		minimal = true,
+	})
+	vim.cmd.colorscheme("kanso")
 
 	require("mini.icons").setup()
 	require("mini.statusline").setup()
@@ -80,10 +83,7 @@ do
 		require("mini.notify").setup()
 		require("mini.git").setup()
 		require("mini.diff").setup({ view = { style = "sign" } })
-		require("mini.indentscope").setup()
 		require("mini.cursorword").setup()
-		require("mini.pick").setup()
-		require("mini.extra").setup()
 		require("mini.pairs").setup()
 	end)
 end
@@ -91,6 +91,7 @@ end
 -- Plugins (deferred)
 vim.schedule(function()
 	vim.pack.add({
+		"https://github.com/folke/snacks.nvim",
 		"https://github.com/arborist-ts/arborist.nvim",
 		{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 		"https://github.com/neovim/nvim-lspconfig",
@@ -98,6 +99,8 @@ vim.schedule(function()
 		"https://github.com/saecki/crates.nvim",
 		"https://github.com/folke/which-key.nvim",
 	}, { confirm = false })
+
+	Snacks.indent.enable()
 
 	require("arborist").setup({
 		install_popular = false,

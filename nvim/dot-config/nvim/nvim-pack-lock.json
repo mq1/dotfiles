@@ -17,9 +17,9 @@
       "rev": "c5c50753e2b067b0a78eb96e6b3abccd960f7b8d",
       "src": "https://github.com/saecki/crates.nvim"
     },
-    "gruvbox-material": {
-      "rev": "831b471aa32642bbe0ee746bb972759176ef9383",
-      "src": "https://github.com/sainnhe/gruvbox-material"
+    "kanso.nvim": {
+      "rev": "1afbbb449aa0254823dbe1932e3cbb51886ff9fe",
+      "src": "https://github.com/webhooked/kanso.nvim"
     },
     "mini.nvim": {
       "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
@@ -32,6 +32,10 @@
     "oil.nvim": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
+    },
+    "snacks.nvim": {
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
+      "src": "https://github.com/folke/snacks.nvim"
     },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
