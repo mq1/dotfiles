@@ -1,7 +1,23 @@
-[dotfiles]
-"~/.zshrc" = ".zshrc"
-"~/.zsh_plugins.txt" = ".zsh_plugins.txt"
-"~/.config/mise" = ".config/mise"
-"~/.config/nvim" = ".config/nvim"
-"~/.config/ghostty" = ".config/ghostty"
-"~/.config/kitty" = ".config/kitty"
+[dotfile_groups.zsh]
+root = "zsh"
+dot_prefix = true
+
+[dotfile_groups.mise]
+root = "mise"
+dot_prefix = true
+entries = { "~/.config/mise" = { mode = "symlink" } }
+
+[dotfile_groups.nvim]
+root = "nvim"
+dot_prefix = true
+entries = { "~/.config/nvim" = { mode = "symlink" } }
+
+[dotfile_groups.ghostty]
+root = "ghostty"
+dot_prefix = true
+entries = { "~/.config/ghostty" = { mode = "symlink" } }
+
+[dotfile_groups.kitty]
+root = "kitty"
+dot_prefix = true
+entries = { "~/.config/kitty" = { mode = "symlink" } }
