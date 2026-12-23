@@ -44,6 +44,8 @@ do
 	vim.keymap.set("n", "<Leader>b", "<Cmd>lua Snacks.picker.buffers()<CR>", { desc = "Find buffer" })
 	vim.keymap.set("n", "<Leader>g", "<Cmd>lua Snacks.picker.grep()<CR>", { desc = "Find text" })
 	vim.keymap.set("n", "<Leader>d", "<Cmd>lua Snacks.picker.diagnostics()<CR>", { desc = "Diagnostics" })
+	vim.keymap.set("n", "<Leader>t", "<Cmd>lua Snacks.terminal.toggle()<CR>", { desc = "Toggle terminal" })
+	vim.keymap.set("n", "<Leader>l", "<Cmd>lua Snacks.lazygit.open()<CR>", { desc = "Lazygit" })
 end
 
 -- Autocmds
