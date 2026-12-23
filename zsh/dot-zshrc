@@ -1,6 +1,6 @@
 # enable powerlevel10k instant prompt
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
 # set up antidote (zsh plugin manager)
@@ -30,3 +30,9 @@ setopt HIST_IGNORE_ALL_DUPS
 alias ls="ls --color=auto"
 alias v="nvim"
 alias ctx="tail -v -n +1"
+
+# activate mise (if installed)
+if [[ -f "$HOME/.local/bin/mise" ]]; then
+    zsh-defer -c 'eval "$($HOME/.local/bin/mise activate zsh)"'
+fi
+
