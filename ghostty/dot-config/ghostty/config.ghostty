@@ -1,5 +1,4 @@
-theme = light:Kanso Pearl,dark:Kanso Mist
-#theme = Kanso Mist
+theme = Gruvbox Material Dark
 
 # window
 window-padding-balance = true

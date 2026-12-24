@@ -66,16 +66,13 @@ end
 -- Plugins (eager)
 do
 	vim.pack.add({
-		"https://github.com/webhooked/kanso.nvim",
+		"https://github.com/sainnhe/gruvbox-material",
 		"https://github.com/nvim-mini/mini.nvim",
 		"https://github.com/stevearc/oil.nvim",
 	}, { confirm = false })
 
-	require("kanso").setup({
-		background = { dark = "mist" },
-		minimal = true,
-	})
-	vim.cmd.colorscheme("kanso")
+	vim.g.gruvbox_material_better_performance = 1
+	vim.cmd.colorscheme("gruvbox-material")
 
 	require("mini.icons").setup()
 	require("mini.statusline").setup()
