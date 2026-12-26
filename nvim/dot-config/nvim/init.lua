@@ -69,10 +69,22 @@ end
 
 -- Plugins (eager)
 do
+	vim.api.nvim_create_autocmd("PackChanged", {
+		callback = function(ev)
+			if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+				if not ev.data.active then
+					vim.cmd.packadd("nvim-treesitter")
+				end
+				vim.cmd("TSUpdate")
+			end
+		end,
+	})
+
 	vim.pack.add({
 		"https://github.com/sainnhe/gruvbox-material",
 		"https://github.com/nvim-mini/mini.nvim",
 		"https://github.com/stevearc/oil.nvim",
+		"https://github.com/nvim-treesitter/nvim-treesitter",
 	}, { confirm = false })
 
 	vim.g.gruvbox_material_better_performance = 1
@@ -82,20 +94,29 @@ do
 	require("mini.statusline").setup()
 	require("oil").setup()
 
-	vim.schedule(function()
-		require("mini.notify").setup()
-		require("mini.git").setup()
-		require("mini.diff").setup({ view = { style = "sign" } })
-		require("mini.cursorword").setup()
-		require("mini.pairs").setup()
-	end)
+	local parsers = { "rust", "html", "css", "javascript" }
+	require("nvim-treesitter").install(parsers)
+
+	vim.api.nvim_create_autocmd("FileType", {
+		pattern = "*",
+		callback = function(ev)
+			if pcall(vim.treesitter.start, ev.buf) then
+				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end
+		end,
+	})
 end
 
 -- Plugins (deferred)
 vim.schedule(function()
+	require("mini.notify").setup()
+	require("mini.git").setup()
+	require("mini.diff").setup({ view = { style = "sign" } })
+	require("mini.cursorword").setup()
+	require("mini.pairs").setup()
+
 	vim.pack.add({
 		"https://github.com/folke/snacks.nvim",
-		"https://github.com/arborist-ts/arborist.nvim",
 		{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 		"https://github.com/neovim/nvim-lspconfig",
 		"https://github.com/stevearc/conform.nvim",
@@ -109,17 +130,21 @@ vim.schedule(function()
 
 	Snacks.indent.enable()
 
-	require("arborist").setup({
-		install_popular = false,
-	})
-
 	require("blink.cmp").setup({
 		signature = {
 			enabled = true,
 		},
 	})
 
-	vim.lsp.enable({ "lua_ls", "rust_analyzer" })
+	-- LSP
+	vim.lsp.config("rust_glancer", {
+		init_options = {
+			diagnostics = {
+				onSave = true,
+			},
+		},
+	})
+	vim.lsp.enable({ "lua_ls", "rust_glancer" })
 	vim.lsp.inlay_hint.enable()
 	vim.diagnostic.config({ virtual_text = true })
 
