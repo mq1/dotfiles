@@ -4,7 +4,7 @@ vim9script
 unlet! g:skip_defaults_vim
 source $VIMRUNTIME/defaults.vim
 
-# set up plugin manager
+# bootstrap vim-plug
 const plug_file = expand('~/.vim/autoload/plug.vim')
 if !filereadable(plug_file)
     system('curl -fLo ' .. shellescape(plug_file) .. ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
@@ -18,48 +18,21 @@ g:loaded_netrwPlugin = 1
 
 # options
 set termguicolors background=dark # colors
-set laststatus=2 number relativenumber cursorline signcolumn=yes title # ui
+set laststatus=2 noshowmode number relativenumber cursorline signcolumn=yes title # ui
 set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
 set ignorecase smartcase hlsearch # search
 set updatetime=300 # more responsive git-gutter
-set hidden # switch buffers without saving
+set hidden autoread # buffers and files
 set splitright splitbelow # open splits in the right position
+&clipboard = has('unnamedplus') ? 'unnamedplus' : 'unnamed'
 
-# indent guides
-def SetGuides()
-    &l:listchars = 'tab:│ ,trail:·,leadmultispace:│' .. repeat(' ', shiftwidth() - 1)
-    setlocal list
-enddef
-augroup IndentGuides
-    autocmd!
-    autocmd BufWinEnter * SetGuides()
-    autocmd OptionSet shiftwidth,tabstop SetGuides()
-augroup END
+# set up undofiles
+mkdir(expand('~/.vim/undo'), 'p', 0o700)
+set undofile undodir=~/.vim/undo
 
-# reload files automatically
-set autoread
-augroup AutoReload
-    autocmd!
-    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
-augroup END
-
-# sync to system clipboard
-if has('unnamedplus')
-    set clipboard=unnamedplus
-else
-    set clipboard=unnamed
-endif
-
-# persistent undo
-const undo_dir = expand('~/.vim/undo')
-mkdir(undo_dir, 'p', 0o700)
-&undodir = undo_dir
-set undofile
-
-# swapfile
-const swap_dir = expand('~/.vim/swap')
-mkdir(swap_dir, 'p', 0o700)
-&directory = swap_dir .. '//'
+# set up swap directory
+mkdir(expand('~/.vim/swap'), 'p', 0o700)
+set directory=~/.vim/swap//
 
 # keybindings
 nnoremap <Leader><Leader> <C-^>
@@ -77,8 +50,8 @@ tnoremap <Esc><Esc> <C-\><C-n>
 nnoremap grn <Cmd>LspRename<CR>
 nnoremap gd <Cmd>LspGotoDefinition<CR>
 
-# built-in plugins
-packadd! nohlsearch # automatically clear search highlights
+# built-in packages
+packadd! nohlsearch # auto-clear search highlights after updatetime / InsertEnter
 packadd! comment # gc / gcc to toggle comments
 packadd! hlyank # briefly highlight yanked text
 packadd! matchit # smarter % jumping
@@ -97,19 +70,18 @@ plug#begin()
     Plug 'airblade/vim-gitgutter'
 plug#end()
 
-# colorscheme
+# plugin settings
 g:gruvbox_material_better_performance = 1
 silent! colorscheme gruvbox-material
-
-# statusline
 g:lightline = { colorscheme: 'gruvbox_material' }
-set noshowmode
-
-# fuzzy finder
 g:fuzzbox_mappings = 0
 
-# lsp
-var lsp_opts = {
+# autocommands
+def SetGuides()
+    &l:listchars = 'tab:│ ,trail:·,leadmultispace:│' .. repeat(' ', max([0, shiftwidth() - 1]))
+enddef
+
+const lsp_opts = {
     autoHighlightDiags: true,
     showInlayHints: true,
     showDiagWithVirtualText: true,
@@ -137,8 +109,12 @@ var lsp_servers = [
     },
 ]
 
-augroup LspConfig
+augroup vimrc
     autocmd!
+    autocmd BufWinEnter * SetGuides()
+    autocmd OptionSet shiftwidth,tabstop SetGuides()
+    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
     autocmd User LspSetup g:LspOptionsSet(lsp_opts)
     autocmd User LspSetup g:LspAddServer(lsp_servers)
 augroup END
+
