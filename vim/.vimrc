@@ -24,8 +24,17 @@ set ignorecase smartcase hlsearch # search
 set updatetime=300 # more responsive git-gutter
 set hidden # switch buffers without saving
 set splitright splitbelow # open splits in the right position
-set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·,nbsp:␣ # indent guides
-set wildoptions=pum,fuzzy # command completion
+
+# indent guides
+def SetGuides()
+    &l:listchars = 'tab:│ ,trail:·,leadmultispace:│' .. repeat(' ', shiftwidth() - 1)
+    setlocal list
+enddef
+augroup IndentGuides
+    autocmd!
+    autocmd BufWinEnter * SetGuides()
+    autocmd OptionSet shiftwidth,tabstop SetGuides()
+augroup END
 
 # reload files automatically
 set autoread
@@ -48,7 +57,6 @@ set undofile
 const swap_dir = expand('~/.vim/swap')
 mkdir(swap_dir, 'p', 0o700)
 &directory = swap_dir .. '//'
-set swapfile
 
 # keybindings
 nnoremap <Leader><Leader> <C-^>
