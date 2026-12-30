@@ -37,7 +37,7 @@ augroup IndentGuides
 augroup END
 
 # reload files automatically
-set autoread updatetime=1000
+set autoread
 augroup AutoReload
     autocmd!
     autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
