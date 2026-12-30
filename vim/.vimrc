@@ -8,7 +8,7 @@ source $VIMRUNTIME/defaults.vim
 const plug_file = expand('~/.vim/autoload/plug.vim')
 if !filereadable(plug_file)
     system('curl -fLo ' .. shellescape(plug_file) .. ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
-    autocmd VimEnter * ++once PlugInstall --sync | source $MYVIMRC
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
 # globals
@@ -22,17 +22,13 @@ set laststatus=2 noshowmode number relativenumber cursorline signcolumn=yes titl
 set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
 set ignorecase smartcase hlsearch # search
 set updatetime=300 # more responsive git-gutter
-set hidden autoread # buffers and files
+set noswapfile hidden autoread # buffers and files
 set splitright splitbelow # open splits in the right position
 &clipboard = has('unnamedplus') ? 'unnamedplus' : 'unnamed'
 
 # set up undofiles
 mkdir(expand('~/.vim/undo'), 'p', 0o700)
 set undofile undodir=~/.vim/undo
-
-# set up swap directory
-mkdir(expand('~/.vim/swap'), 'p', 0o700)
-set directory=~/.vim/swap//
 
 # keybindings
 nnoremap <Leader><Leader> <C-^>
