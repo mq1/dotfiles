@@ -19,16 +19,20 @@ g:loaded_netrwPlugin = 1
 # options
 set termguicolors background=dark # colors
 set laststatus=2 number relativenumber cursorline signcolumn=yes title # ui
-set clipboard=unnamed,unnamedplus # sync to system clipboard
 set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
 set ignorecase smartcase hlsearch # search
-set completeopt=menuone,noselect,popup,fuzzy # completion
-set wildoptions=pum,fuzzy # command completion
 set updatetime=300 # more rensponsive git-gutter
 set hidden # switch buffers without saving
 set autoread # reload files automatically
 set splitright splitbelow # open splits in the right position
 set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·,nbsp:␣ # indent guides
+
+# sync to system clipboard
+if has('unnamedplus')
+    set clipboard=unnamedplus
+else
+    set clipboard=unnamed
+endif
 
 # persistent undo
 const undo_dir = expand('~/.vim/undo')
@@ -48,6 +52,7 @@ nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
 nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
 nnoremap <Leader>d <Cmd>FuzzyLoclist<CR>
 nnoremap <Leader>t <Cmd>FloatermToggle<CR>
+tnoremap <Esc><Esc> <C-\><C-n>
 nnoremap grn <Cmd>LspRename<CR>
 nnoremap gd <Cmd>LspGotoDefinition<CR>
 
@@ -73,7 +78,7 @@ plug#end()
 
 # colorscheme
 g:gruvbox_material_better_performance = 1
-colorscheme gruvbox-material
+silent! colorscheme gruvbox-material
 
 # statusline
 g:lightline = { colorscheme: 'gruvbox_material' }
@@ -90,6 +95,7 @@ var lsp_opts = {
     diagVirtualTextAlign: 'after',
     autoPopulateDiags: true,
     completionMatcher: 'fuzzy',
+    incrementalSync: true,
 }
 
 var lsp_servers = [
