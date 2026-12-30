@@ -3,6 +3,10 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
     source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+if [[ -d "$HOME/.local/bin"  ]]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
 # set up antidote (zsh plugin manager)
 if [[ ! -d "$HOME/.antidote" ]]; then
     git clone --depth=1 https://github.com/mattmc3/antidote.git "$HOME/.antidote"

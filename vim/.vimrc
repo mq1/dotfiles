@@ -14,44 +14,36 @@ g:loaded_netrwPlugin = 1
 
 # options
 set encoding=utf-8
-set mouse=a
-set termguicolors
-set number
-set relativenumber
-set expandtab
-set tabstop=4
-set shiftwidth=4
-set cursorline
-set signcolumn=yes
-set ignorecase
-set smartcase
-set noswapfile
-set scrolloff=8
-set title
-set clipboard=unnamed
-set background=dark
+set mouse=a # enable mouse support
+set termguicolors background=dark # style
+set number relativenumber cursorline signcolumn=yes title # ui
+set scrolloff=8 sidescrolloff=8 # rows/columns of context
+set clipboard=unnamed # sync to system clipboard
+set expandtab tabstop=4 softtabstop=4 shiftwidth=4 smartindent # indentation
+set ignorecase smartcase incsearch hlsearch # search
+set completeopt=menuone,noselect,popup,fuzzy # completion
 
-# enable persistent undo
+# persistent undo
 const undo_dir = expand('~/.vim/undo')
-if !isdirectory(undo_dir)
-    mkdir(undo_dir, 'p', 0o700)
-endif
+mkdir(undo_dir, 'p', 0o700)
 &undodir = undo_dir
-set undofile
+set undofile noswapfile
 
 # keybindings
-nnoremap <silent> <Leader><Leader> <C-^>
-nnoremap <silent> - :Dir<CR>
-nnoremap <silent> <Leader>b :FuzzyBuffers<CR>
-nnoremap <silent> <Leader>f :FuzzyFiles<CR>
-nnoremap <silent> <Leader>g :FuzzyGrep<CR>
-nnoremap <silent> <Leader>d :FuzzyLoclist<CR>
-nnoremap <silent> <Leader>t :FloatermToggle<CR>
-nnoremap <silent> grn :LspRename<CR>
-nnoremap <silent> gd :LspGotoDefinition<CR>
+nnoremap <Leader><Leader> <C-^>
+nnoremap - :Dir<CR>
+nnoremap <Leader>b :FuzzyBuffers<CR>
+nnoremap <Leader>f :FuzzyFiles<CR>
+nnoremap <Leader>g :FuzzyGrep<CR>
+nnoremap <Leader>d :FuzzyLoclist<CR>
+nnoremap <Leader>t :FloatermToggle<CR>
+nnoremap grn :LspRename<CR>
+nnoremap gd :LspGotoDefinition<CR>
 
-packadd matchit # better % jumping
-packadd comment # gc / gcc commenting
+# built-in plugins
+packadd! comment # gc / gcc to toggle comments
+packadd! hlyank # briefly highlight yanked text
+packadd! matchit # smarter % jumping
 
 # plugins
 plug#begin()
