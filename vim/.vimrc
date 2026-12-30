@@ -21,11 +21,15 @@ set termguicolors background=dark # colors
 set laststatus=2 number relativenumber cursorline signcolumn=yes title # ui
 set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
 set ignorecase smartcase hlsearch # search
-set updatetime=300 # more rensponsive git-gutter
+set updatetime=300 # more responsive git-gutter
 set hidden # switch buffers without saving
-set autoread # reload files automatically
 set splitright splitbelow # open splits in the right position
 set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·,nbsp:␣ # indent guides
+set wildoptions=pum,fuzzy # command completion
+
+# reload files automatically
+set autoread
+autocmd FocusGained,BufEnter * silent! checktime
 
 # sync to system clipboard
 if has('unnamedplus')
@@ -38,7 +42,13 @@ endif
 const undo_dir = expand('~/.vim/undo')
 mkdir(undo_dir, 'p', 0o700)
 &undodir = undo_dir
-set undofile noswapfile
+set undofile
+
+# swapfile
+const swap_dir = expand('~/.vim/swap')
+mkdir(swap_dir, 'p', 0o700)
+&directory = swap_dir .. '//'
+set swapfile
 
 # keybindings
 nnoremap <Leader><Leader> <C-^>
