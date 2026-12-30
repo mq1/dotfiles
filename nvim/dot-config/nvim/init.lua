@@ -39,6 +39,7 @@ do
 	vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
 	vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 	vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+	vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 
 	-- oil
 	vim.keymap.set("n", "-", "<Cmd>Oil<CR>", { desc = "Explore files" })
@@ -144,7 +145,7 @@ vim.schedule(function()
 			},
 		},
 	})
-	vim.lsp.enable({ "lua_ls", "rust_glancer" })
+	vim.lsp.enable({ "lua_ls", "rust_glancer", "slint_lsp" })
 	vim.lsp.inlay_hint.enable()
 	vim.diagnostic.config({ virtual_text = true })
 

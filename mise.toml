@@ -2,6 +2,10 @@
 root = "zsh"
 dot_prefix = true
 
+[dotfile_groups.vim]
+root = "vim"
+dot_prefix = true
+
 [dotfile_groups.mise]
 root = "mise"
 dot_prefix = true
