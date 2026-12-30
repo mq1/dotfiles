@@ -37,8 +37,11 @@ augroup IndentGuides
 augroup END
 
 # reload files automatically
-set autoread
-autocmd FocusGained,BufEnter * silent! checktime
+set autoread updatetime=1000
+augroup AutoReload
+    autocmd!
+    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
+augroup END
 
 # sync to system clipboard
 if has('unnamedplus')
