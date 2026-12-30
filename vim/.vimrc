@@ -1,5 +1,9 @@
 vim9script
 
+# load reasonable defaults
+unlet! g:skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
 # set up plugin manager
 const plug_file = expand('~/.vim/autoload/plug.vim')
 if !filereadable(plug_file)
@@ -14,14 +18,17 @@ g:loaded_netrwPlugin = 1
 
 # options
 set encoding=utf-8
-set mouse=a # enable mouse support
-set termguicolors background=dark # style
-set number relativenumber cursorline signcolumn=yes title # ui
-set scrolloff=8 sidescrolloff=8 # rows/columns of context
-set clipboard=unnamed # sync to system clipboard
-set expandtab tabstop=4 softtabstop=4 shiftwidth=4 smartindent # indentation
+set termguicolors background=dark # colors
+set laststatus=2 number relativenumber cursorline signcolumn=yes showcmd title # ui
+set clipboard=unnamed,unnamedplus # sync to system clipboard
+set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
 set ignorecase smartcase incsearch hlsearch # search
 set completeopt=menuone,noselect,popup,fuzzy # completion
+set wildoptions=pum,fuzzy # command completion
+set updatetime=300 # more rensponsive git-gutter
+set hidden # switch buffers without saving
+set autoread # reload files automatically
+set splitright splitbelow # open splits in the right position
 
 # persistent undo
 const undo_dir = expand('~/.vim/undo')
@@ -51,7 +58,6 @@ packadd! matchit # smarter % jumping
 
 # plugins
 plug#begin()
-    Plug 'tpope/vim-sensible'
     Plug 'sainnhe/gruvbox-material'
     Plug 'itchyny/lightline.vim'
     Plug 'lambdalisue/vim-nerdfont'
