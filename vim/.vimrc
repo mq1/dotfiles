@@ -17,18 +17,18 @@ g:loaded_netrw = 1
 g:loaded_netrwPlugin = 1
 
 # options
-set encoding=utf-8
 set termguicolors background=dark # colors
-set laststatus=2 number relativenumber cursorline signcolumn=yes showcmd title # ui
+set laststatus=2 number relativenumber cursorline signcolumn=yes title # ui
 set clipboard=unnamed,unnamedplus # sync to system clipboard
 set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
-set ignorecase smartcase incsearch hlsearch # search
+set ignorecase smartcase hlsearch # search
 set completeopt=menuone,noselect,popup,fuzzy # completion
 set wildoptions=pum,fuzzy # command completion
 set updatetime=300 # more rensponsive git-gutter
 set hidden # switch buffers without saving
 set autoread # reload files automatically
 set splitright splitbelow # open splits in the right position
+set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·,nbsp:␣ # indent guides
 
 # persistent undo
 const undo_dir = expand('~/.vim/undo')
@@ -42,19 +42,21 @@ nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
-nnoremap - :Dir<CR>
-nnoremap <Leader>b :FuzzyBuffers<CR>
-nnoremap <Leader>f :FuzzyFiles<CR>
-nnoremap <Leader>g :FuzzyGrep<CR>
-nnoremap <Leader>d :FuzzyLoclist<CR>
-nnoremap <Leader>t :FloatermToggle<CR>
-nnoremap grn :LspRename<CR>
-nnoremap gd :LspGotoDefinition<CR>
+nnoremap - <Cmd>Dir<CR>
+nnoremap <Leader>b <Cmd>FuzzyBuffers<CR>
+nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
+nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
+nnoremap <Leader>d <Cmd>FuzzyLoclist<CR>
+nnoremap <Leader>t <Cmd>FloatermToggle<CR>
+nnoremap grn <Cmd>LspRename<CR>
+nnoremap gd <Cmd>LspGotoDefinition<CR>
 
 # built-in plugins
+packadd! nohlsearch # automatically clear search highlights
 packadd! comment # gc / gcc to toggle comments
 packadd! hlyank # briefly highlight yanked text
 packadd! matchit # smarter % jumping
+packadd! editorconfig
 
 # plugins
 plug#begin()
@@ -62,7 +64,6 @@ plug#begin()
     Plug 'itchyny/lightline.vim'
     Plug 'lambdalisue/vim-nerdfont'
     Plug 'vim-fuzzbox/fuzzbox.vim'
-    Plug 'Yggdroot/indentLine'
     Plug 'habamax/vim-dir'
     Plug 'voldikss/vim-floaterm'
     Plug 'yegappan/lsp'
@@ -83,10 +84,12 @@ g:fuzzbox_mappings = 0
 
 # lsp
 var lsp_opts = {
+    autoHighlightDiags: true,
     showInlayHints: true,
     showDiagWithVirtualText: true,
     diagVirtualTextAlign: 'after',
     autoPopulateDiags: true,
+    completionMatcher: 'fuzzy',
 }
 
 var lsp_servers = [
