@@ -31,8 +31,3 @@ alias ls="ls --color=auto"
 alias v="nvim"
 alias ctx="tail -v -n +1"
 
-# activate mise (if installed)
-if [[ -f "$HOME/.local/bin/mise" ]]; then
-    zsh-defer -c 'eval "$($HOME/.local/bin/mise activate zsh)"'
-fi
-
