@@ -64,6 +64,7 @@ plug#begin()
     Plug 'yegappan/lsp'
     Plug 'LunarWatcher/auto-pairs'
     Plug 'airblade/vim-gitgutter'
+    Plug 'Yggdroot/indentLine'
 plug#end()
 
 # plugin settings
@@ -71,14 +72,10 @@ g:gruvbox_material_better_performance = 1
 silent! colorscheme gruvbox-material
 g:lightline = { colorscheme: 'gruvbox_material' }
 g:fuzzbox_mappings = 0
+g:indentLine_char = '│'
 
 # autocommands
-def SetGuides()
-    &l:listchars = 'tab:│ ,trail:·,leadmultispace:│' .. repeat(' ', max([0, shiftwidth() - 1]))
-    setlocal list
-enddef
-
-const lsp_opts = {
+var lsp_opts = {
     autoHighlightDiags: true,
     showInlayHints: true,
     showDiagWithVirtualText: true,
@@ -108,8 +105,6 @@ var lsp_servers = [
 
 augroup vimrc
     autocmd!
-    autocmd BufWinEnter * SetGuides()
-    autocmd OptionSet shiftwidth,tabstop SetGuides()
     autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
     autocmd User LspSetup g:LspOptionsSet(lsp_opts)
     autocmd User LspSetup g:LspAddServer(lsp_servers)
