@@ -31,6 +31,10 @@ set undofile noswapfile
 
 # keybindings
 nnoremap <Leader><Leader> <C-^>
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
 nnoremap - :Dir<CR>
 nnoremap <Leader>b :FuzzyBuffers<CR>
 nnoremap <Leader>f :FuzzyFiles<CR>
