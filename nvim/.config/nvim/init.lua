@@ -12,7 +12,6 @@ do
 	vim.o.tabstop = 4 -- 1 tab = 4 spaces
 	vim.o.shiftwidth = 4 -- Indentation width
 	vim.o.cursorline = true -- Highlight current line
-	vim.o.cmdheight = 0 -- Hide command line when idle
 	vim.o.showbreak = " ↪ " -- Wrapped line indicator
 	vim.o.undofile = true -- Persistent undo history
 	vim.o.signcolumn = "yes" -- Always show sign column
@@ -51,21 +50,6 @@ do
 	vim.keymap.set("n", "<Leader>d", "<Cmd>lua Snacks.picker.diagnostics()<CR>", { desc = "Diagnostics" })
 	vim.keymap.set("n", "<Leader>t", "<Cmd>lua Snacks.terminal.toggle()<CR>", { desc = "Toggle terminal" })
 	vim.keymap.set("n", "<Leader>l", "<Cmd>lua Snacks.lazygit.open()<CR>", { desc = "Lazygit" })
-end
-
--- Autocmds
-do
-	-- Show cmdline when recording
-	vim.api.nvim_create_autocmd("RecordingEnter", {
-		callback = function()
-			vim.o.cmdheight = 1
-		end,
-	})
-	vim.api.nvim_create_autocmd("RecordingLeave", {
-		callback = function()
-			vim.o.cmdheight = 0
-		end,
-	})
 end
 
 -- Plugins (eager)
