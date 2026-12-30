@@ -79,6 +79,7 @@ g:fuzzbox_mappings = 0
 # autocommands
 def SetGuides()
     &l:listchars = 'tab:│ ,trail:·,leadmultispace:│' .. repeat(' ', max([0, shiftwidth() - 1]))
+    setlocal list
 enddef
 
 const lsp_opts = {
