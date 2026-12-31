@@ -1,4 +1,4 @@
-set nocompatible
+set encoding=utf-8
 filetype plugin indent on
 syntax enable
 
@@ -13,8 +13,9 @@ silent! packadd! hlyank
 silent! packadd! matchit
 
 " bootstrap vim-plug
-if empty(glob('~/.vim/autoload/plug.vim'))
-    silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+let s:plug_path = expand('~/.vim/autoload/plug.vim')
+if !filereadable(s:plug_path)
+    silent execute '!curl -fLo ' . shellescape(s:plug_path) . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
     autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
@@ -23,38 +24,52 @@ call plug#begin()
     Plug 'sainnhe/gruvbox-material'
     Plug 'itchyny/lightline.vim'
     Plug 'vim-fuzzbox/fuzzbox.vim'
-    Plug 'voldikss/vim-floaterm'
     Plug 'LunarWatcher/auto-pairs'
     Plug 'airblade/vim-gitgutter'
-    Plug 'Yggdroot/indentLine'
     Plug 'yegappan/lsp'
 call plug#end()
 
-" options
-set encoding=utf-8
-set keyprotocol=
-let &term = &term " fix for nohlsearch
-set termguicolors background=dark " colors
-set number relativenumber " hybrid line numbers
-set laststatus=2 noshowmode showcmd " statusline and cmdline
-set cursorline signcolumn=yes title " ui
-set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent " indentation
-set ignorecase smartcase incsearch hlsearch " search
-set updatetime=300 " faster CursorHold / UI updates
-set noswapfile hidden autoread " buffers and files
-set splitright splitbelow " open splits in the right position
-set mouse=a " enable mouse
-set clipboard^=unnamed,unnamedplus " sync with system clipboard
-set backspace=indent,eol,start " normal backspace behavior
-set timeoutlen=500 " leader key timeout
-set ttimeout ttimeoutlen=10 " eliminate Esc delay in terminal
-set scrolloff=8 sidescrolloff=8 " context lines around cursor
-set smoothscroll " smooth screen-line scrolling
-set wrap linebreak " soft-wrap long lines at word boundaries
+" colors & theme
+set termguicolors background=dark
+let g:gruvbox_material_better_performance = 1
+silent! colorscheme gruvbox-material
+let g:lightline = { 'colorscheme': 'gruvbox_material' }
 
-" set up undofiles
-call mkdir(expand('~/.vim/undo'), 'p', 0700)
-set undofile undodir=~/.vim/undo
+" ui
+set number relativenumber
+set cursorline signcolumn=yes title
+set laststatus=2 noshowmode showcmd
+set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·
+
+" editing & indentation
+set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent
+set backspace=indent,eol,start
+set wrap linebreak
+set scrolloff=8 sidescrolloff=8 smoothscroll
+
+" search
+set ignorecase smartcase incsearch hlsearch
+
+" buffers, files & undo
+set noswapfile hidden autoread
+set updatetime=300
+let s:undo_dir = expand('~/.vim/undo')
+if !isdirectory(s:undo_dir)
+    call mkdir(s:undo_dir, 'p', 0700)
+endif
+let &undodir = s:undo_dir
+set undofile
+
+" input & splits
+set splitright splitbelow
+set mouse=a
+set clipboard=unnamed,unnamedplus
+set timeoutlen=500 ttimeout ttimeoutlen=10
+set keyprotocol=
+let &term = &term " prevent terminal keyprotocol sequences from clashing with <Esc>
+
+" plugin settings
+let g:fuzzbox_mappings = 0
 
 " keybindings
 nnoremap <silent> <Esc> <Cmd>nohlsearch<CR>
@@ -67,28 +82,22 @@ nnoremap - <Cmd>Explore<CR>
 nnoremap <Leader>b <Cmd>FuzzyBuffers<CR>
 nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
 nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
-nnoremap <Leader>t <Cmd>FloatermToggle<CR>
+nnoremap <Leader>t <Cmd>botright terminal<CR>
 tnoremap <Esc><Esc> <C-\><C-n>
 nnoremap grn <Cmd>LspRename<CR>
 nnoremap gd <Cmd>LspGotoDefinition<CR>
-
-" plugin settings
-let g:gruvbox_material_better_performance = 1
-silent! colorscheme gruvbox-material
-let g:lightline = { 'colorscheme': 'gruvbox_material' }
-let g:fuzzbox_mappings = 0
-let g:indentLine_char = '│'
 
 " autocommands
 augroup vimrc
     autocmd!
 
-    " trigger reload on file change
-    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
+    " reload externally modified files
+    autocmd FocusGained,BufEnter,CursorHold * if getcmdwintype() == '' | silent! checktime | endif
 
+    " lsp
     autocmd User LspSetup call LspOptionsSet(#{
+        \ ignoreMissingServer: v:true,
         \ semanticHighlight: v:true,
-        \ autoHighlightDiags: v:true,
         \ showInlayHints: v:true,
         \ showDiagWithVirtualText: v:true,
         \ diagVirtualTextAlign: 'after',
@@ -107,10 +116,8 @@ augroup vimrc
             \ name: 'slint-lsp',
             \ filetype: ['slint'],
             \ path: 'slint-lsp',
-            \ syncInit: v:true,
         \ }
     \ ])
 
-    " format on save
     autocmd BufWritePre *.rs,*.slint silent! LspFormat
 augroup END
