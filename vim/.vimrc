@@ -3,9 +3,9 @@ filetype plugin indent on
 syntax enable
 
 " globals
-let mapleader = ' '
-let maplocalleader = ' '
-let netrw_banner = 0
+let g:mapleader = ' '
+let g:maplocalleader = ' '
+let g:netrw_banner = 0
 
 " built-in packages
 silent! packadd! comment
@@ -27,6 +27,7 @@ call plug#begin()
     Plug 'LunarWatcher/auto-pairs'
     Plug 'airblade/vim-gitgutter'
     Plug 'Yggdroot/indentLine'
+    Plug 'yegappan/lsp'
 call plug#end()
 
 " options
@@ -68,10 +69,48 @@ nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
 nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
 nnoremap <Leader>t <Cmd>FloatermToggle<CR>
 tnoremap <Esc><Esc> <C-\><C-n>
+nnoremap grn <Cmd>LspRename<CR>
+nnoremap gd <Cmd>LspGotoDefinition<CR>
 
 " plugin settings
 let g:gruvbox_material_better_performance = 1
 silent! colorscheme gruvbox-material
 let g:lightline = { 'colorscheme': 'gruvbox_material' }
 let g:fuzzbox_mappings = 0
+let g:indentLine_char = '│'
 
+" autocommands
+augroup vimrc
+    autocmd!
+
+    " trigger reload on file change
+    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
+
+    autocmd User LspSetup call LspOptionsSet(#{
+        \ semanticHighlight: v:true,
+        \ autoHighlightDiags: v:true,
+        \ showInlayHints: v:true,
+        \ showDiagWithVirtualText: v:true,
+        \ diagVirtualTextAlign: 'after',
+        \ autoPopulateDiags: v:true,
+        \ completionMatcher: 'fuzzy',
+    \ })
+
+    autocmd User LspSetup call LspAddServer([
+        \ #{
+            \ name: 'rust_analyzer',
+            \ filetype: ['rust'],
+            \ path: 'rust-analyzer',
+            \ syncInit: v:true,
+        \ },
+        \ #{
+            \ name: 'slint-lsp',
+            \ filetype: ['slint'],
+            \ path: 'slint-lsp',
+            \ syncInit: v:true,
+        \ }
+    \ ])
+
+    " format on save
+    autocmd BufWritePre *.rs,*.slint silent! LspFormat
+augroup END
