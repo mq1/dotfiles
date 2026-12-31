@@ -1,36 +1,64 @@
-vim9script
+set nocompatible
+filetype plugin indent on
+syntax enable
 
-# load reasonable defaults
-unlet! g:skip_defaults_vim
-source $VIMRUNTIME/defaults.vim
+" globals
+let mapleader = ' '
+let maplocalleader = ' '
 
-# bootstrap vim-plug
-const plug_file = expand('~/.vim/autoload/plug.vim')
-if !filereadable(plug_file)
-    system('curl -fLo ' .. shellescape(plug_file) .. ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
+" built-in packages
+packadd! comment
+packadd! hlyank
+packadd! matchit
+packadd! editorconfig
+
+" bootstrap vim-plug
+if empty(glob('~/.vim/autoload/plug.vim'))
+    silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
     autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
-# globals
-g:mapleader = ' '
-g:loaded_netrw = 1
-g:loaded_netrwPlugin = 1
+" plugins
+call plug#begin()
+    Plug 'sainnhe/gruvbox-material'
+    Plug 'itchyny/lightline.vim'
+    Plug 'lambdalisue/vim-nerdfont'
+    Plug 'vim-fuzzbox/fuzzbox.vim'
+    Plug 'habamax/vim-dir'
+    Plug 'voldikss/vim-floaterm'
+    Plug 'yegappan/lsp'
+    Plug 'LunarWatcher/auto-pairs'
+    Plug 'airblade/vim-gitgutter'
+    Plug 'Yggdroot/indentLine'
+call plug#end()
 
-# options
-set termguicolors background=dark # colors
-set laststatus=2 noshowmode number relativenumber cursorline signcolumn=yes title # ui
-set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent # indentation
-set ignorecase smartcase hlsearch # search
-set updatetime=300 # more responsive git-gutter
-set noswapfile hidden autoread # buffers and files
-set splitright splitbelow # open splits in the right position
-&clipboard = has('unnamedplus') ? 'unnamedplus' : 'unnamed'
+" options
+set encoding=utf-8
+set keyprotocol=
+let &term = &term " fix for nohlsearch
+set termguicolors background=dark " colors
+set number relativenumber " hybrid line numbers
+set laststatus=2 noshowmode showcmd " statusline and cmdline
+set cursorline signcolumn=yes title " ui
+set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent " indentation
+set ignorecase smartcase incsearch hlsearch " search
+set updatetime=250 " faster gitgutter & LSP diagnostics
+set noswapfile hidden autoread " buffers and files
+set splitright splitbelow " open splits in the right position
+set mouse=a " enable mouse
+set clipboard^=unnamed,unnamedplus " sync with system clipboard
+set backspace=indent,eol,start " normal backspace behavior
+set timeoutlen=500 " leader key timeout
+set ttimeout ttimeoutlen=10 " eliminate Esc delay in terminal
+set scrolloff=8 sidescrolloff=8 " context lines around cursor
+set smoothscroll " smooth screen-line scrolling
 
-# set up undofiles
-mkdir(expand('~/.vim/undo'), 'p', 0o700)
+" set up undofiles
+call mkdir(expand('~/.vim/undo'), 'p', 0700)
 set undofile undodir=~/.vim/undo
 
-# keybindings
+" keybindings
+nnoremap <silent> <Esc> <Cmd>nohlsearch<CR>
 nnoremap <Leader><Leader> <C-^>
 nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
@@ -46,67 +74,45 @@ tnoremap <Esc><Esc> <C-\><C-n>
 nnoremap grn <Cmd>LspRename<CR>
 nnoremap gd <Cmd>LspGotoDefinition<CR>
 
-# built-in packages
-packadd! nohlsearch # auto-clear search highlights after updatetime / InsertEnter
-packadd! comment # gc / gcc to toggle comments
-packadd! hlyank # briefly highlight yanked text
-packadd! matchit # smarter % jumping
-packadd! editorconfig
-
-# plugins
-plug#begin()
-    Plug 'sainnhe/gruvbox-material'
-    Plug 'itchyny/lightline.vim'
-    Plug 'lambdalisue/vim-nerdfont'
-    Plug 'vim-fuzzbox/fuzzbox.vim'
-    Plug 'habamax/vim-dir'
-    Plug 'voldikss/vim-floaterm'
-    Plug 'yegappan/lsp'
-    Plug 'LunarWatcher/auto-pairs'
-    Plug 'airblade/vim-gitgutter'
-    Plug 'Yggdroot/indentLine'
-plug#end()
-
-# plugin settings
-g:gruvbox_material_better_performance = 1
+" plugin settings
+let g:gruvbox_material_better_performance = 1
 silent! colorscheme gruvbox-material
-g:lightline = { colorscheme: 'gruvbox_material' }
-g:fuzzbox_mappings = 0
-g:indentLine_char = '│'
+let g:lightline = { 'colorscheme': 'gruvbox_material' }
+let g:fuzzbox_mappings = 0
+let g:indentLine_char = '│'
 
-# autocommands
-var lsp_opts = {
-    autoHighlightDiags: true,
-    showInlayHints: true,
-    showDiagWithVirtualText: true,
-    diagVirtualTextAlign: 'after',
-    autoPopulateDiags: true,
-    completionMatcher: 'fuzzy',
-    incrementalSync: true,
-}
-
-var lsp_servers = [
-    {
-        name: 'rust_glancer',
-        filetype: ['rust'],
-        path: exepath('rust-glancer'),
-        args: ['lsp'],
-        syncInit: true,
-        initializationOptions: {
-            diagnostics: {
-                onStartup: true,
-                onSave: true,
-                command: 'check',
-                cargoArguments: ['--workspace'],
-            }
-        }
-    },
-]
-
+" autocommands
 augroup vimrc
     autocmd!
-    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
-    autocmd User LspSetup g:LspOptionsSet(lsp_opts)
-    autocmd User LspSetup g:LspAddServer(lsp_servers)
-augroup END
 
+    " trigger reload on file change
+    autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * silent! checktime
+
+    autocmd User LspSetup call LspOptionsSet(#{
+        \ autoHighlightDiags: v:true,
+        \ showInlayHints: v:true,
+        \ showDiagWithVirtualText: v:true,
+        \ diagVirtualTextAlign: 'after',
+        \ autoPopulateDiags: v:true,
+        \ completionMatcher: 'fuzzy',
+        \ incrementalSync: v:true,
+    \ })
+
+    autocmd User LspSetup call LspAddServer([
+        \ #{
+            \ name: 'rust_glancer',
+            \ filetype: ['rust'],
+            \ path: exepath('rust-glancer'),
+            \ args: ['lsp'],
+            \ syncInit: v:true,
+            \ initializationOptions: #{
+                \ diagnostics: #{
+                    \ onStartup: v:true,
+                    \ onSave: v:true,
+                    \ command: 'check',
+                    \ cargoArguments: ['--workspace'],
+                \ }
+            \ }
+        \ }
+    \ ])
+augroup END
