@@ -26,7 +26,6 @@ call plug#begin()
     Plug 'vim-fuzzbox/fuzzbox.vim'
     Plug 'LunarWatcher/auto-pairs'
     Plug 'airblade/vim-gitgutter'
-    Plug 'yegappan/lsp'
 call plug#end()
 
 " colors & theme
@@ -82,40 +81,4 @@ nnoremap - <Cmd>Explore<CR>
 nnoremap <Leader>b <Cmd>FuzzyBuffers<CR>
 nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
 nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
-nnoremap grn <Cmd>LspRename<CR>
-nnoremap gd <Cmd>LspGotoDefinition<CR>
 
-" autocommands
-augroup vimrc
-    autocmd!
-
-    " reload externally modified files
-    autocmd FocusGained,BufEnter,CursorHold * if getcmdwintype() == '' | silent! checktime | endif
-
-    " lsp
-    autocmd User LspSetup call LspOptionsSet(#{
-        \ ignoreMissingServer: v:true,
-        \ semanticHighlight: v:true,
-        \ showInlayHints: v:true,
-        \ showDiagWithVirtualText: v:true,
-        \ diagVirtualTextAlign: 'after',
-        \ autoPopulateDiags: v:true,
-        \ completionMatcher: 'fuzzy',
-    \ })
-
-    autocmd User LspSetup call LspAddServer([
-        \ #{
-            \ name: 'rust_analyzer',
-            \ filetype: ['rust'],
-            \ path: 'rust-analyzer',
-            \ syncInit: v:true,
-        \ },
-        \ #{
-            \ name: 'slint-lsp',
-            \ filetype: ['slint'],
-            \ path: 'slint-lsp',
-        \ }
-    \ ])
-
-    autocmd BufWritePre *.rs,*.slint silent! LspFormat
-augroup END
