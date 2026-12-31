@@ -82,7 +82,6 @@ nnoremap - <Cmd>Explore<CR>
 nnoremap <Leader>b <Cmd>FuzzyBuffers<CR>
 nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
 nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
-nnoremap <Leader>t <Cmd>botright terminal<CR>
 tnoremap <Esc><Esc> <C-\><C-n>
 nnoremap grn <Cmd>LspRename<CR>
 nnoremap gd <Cmd>LspGotoDefinition<CR>
