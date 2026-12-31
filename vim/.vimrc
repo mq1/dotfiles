@@ -7,32 +7,41 @@ let g:mapleader = ' '
 let g:maplocalleader = ' '
 let g:netrw_banner = 0
 
-" built-in packages
-silent! packadd! comment
-silent! packadd! hlyank
-silent! packadd! matchit
-
-" bootstrap vim-plug
-let s:plug_path = expand('~/.vim/autoload/plug.vim')
-if !filereadable(s:plug_path)
-    silent execute '!curl -fLo ' . shellescape(s:plug_path) . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+" set up minpac
+let s:minpac_dir = expand('~/.vim/pack/minpac/opt/minpac')
+if !isdirectory(s:minpac_dir)
+    silent execute '!git clone https://github.com/k-takata/minpac.git ' . shellescape(s:minpac_dir)
 endif
 
+" built-in packages
+packadd! comment
+packadd! hlyank
+packadd! matchit
+
 " plugins
-call plug#begin()
-    Plug 'sainnhe/gruvbox-material'
-    Plug 'itchyny/lightline.vim'
-    Plug 'vim-fuzzbox/fuzzbox.vim'
-    Plug 'LunarWatcher/auto-pairs'
-    Plug 'airblade/vim-gitgutter'
-call plug#end()
+function! PackInit() abort
+    packadd minpac
+
+    call minpac#init()
+    call minpac#add('k-takata/minpac', {'type': 'opt'})
+
+    call minpac#add('sainnhe/gruvbox-material')
+    call minpac#add('itchyny/lightline.vim')
+    call minpac#add('vim-fuzzbox/fuzzbox.vim')
+    call minpac#add('LunarWatcher/auto-pairs')
+    call minpac#add('airblade/vim-gitgutter')
+    call minpac#add('itchyny/vim-gitbranch')
+endfunction
+
+" minpac commands
+command! PackUpdate source $MYVIMRC | call PackInit() | call minpac#update()
+command! PackClean source $MYVIMRC | call PackInit() | call minpac#clean()
+command! PackStatus packadd minpac | call minpac#status()
 
 " colors & theme
 set termguicolors background=dark
 let g:gruvbox_material_better_performance = 1
 silent! colorscheme gruvbox-material
-let g:lightline = { 'colorscheme': 'gruvbox_material' }
 
 " ui
 set number relativenumber
@@ -69,6 +78,15 @@ let &term = &term " prevent terminal keyprotocol sequences from clashing with <E
 
 " plugin settings
 let g:fuzzbox_mappings = 0
+let g:lightline = {
+    \ 'colorscheme': 'gruvbox_material',
+    \ 'active': {
+        \ 'left': [ [ 'mode', 'paste' ], [ 'gitbranch', 'readonly', 'filename', 'modified' ] ]
+    \ },
+    \ 'component_function': {
+        \ 'gitbranch': 'gitbranch#name'
+    \ },
+\ }
 
 " keybindings
 nnoremap <silent> <Esc> <Cmd>nohlsearch<CR>
