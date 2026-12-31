@@ -79,11 +79,10 @@ do
 	require("mini.statusline").setup()
 	require("oil").setup()
 
-	local parsers = { "rust", "html", "css", "javascript" }
+	local parsers = { "lua", "rust", "slint", "html", "css", "javascript" }
 	require("nvim-treesitter").install(parsers)
 
 	vim.api.nvim_create_autocmd("FileType", {
-		pattern = "*",
 		callback = function(ev)
 			if pcall(vim.treesitter.start, ev.buf) then
 				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -116,20 +115,11 @@ vim.schedule(function()
 	Snacks.indent.enable()
 
 	require("blink.cmp").setup({
-		signature = {
-			enabled = true,
-		},
+		signature = { enabled = true },
 	})
 
 	-- LSP
-	vim.lsp.config("rust_glancer", {
-		init_options = {
-			diagnostics = {
-				onSave = true,
-			},
-		},
-	})
-	vim.lsp.enable({ "lua_ls", "rust_glancer", "slint_lsp" })
+	vim.lsp.enable({ "lua_ls", "rust_analyzer", "slint_lsp" })
 	vim.lsp.inlay_hint.enable()
 	vim.diagnostic.config({ virtual_text = true })
 
