@@ -54,22 +54,11 @@ end
 
 -- Plugins (eager)
 do
-	vim.api.nvim_create_autocmd("PackChanged", {
-		callback = function(ev)
-			if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
-				if not ev.data.active then
-					vim.cmd.packadd("nvim-treesitter")
-				end
-				vim.cmd("TSUpdate")
-			end
-		end,
-	})
-
 	vim.pack.add({
 		"https://github.com/sainnhe/gruvbox-material",
 		"https://github.com/nvim-mini/mini.nvim",
 		"https://github.com/stevearc/oil.nvim",
-		"https://github.com/nvim-treesitter/nvim-treesitter",
+		"https://github.com/romus204/tree-sitter-manager.nvim",
 	}, { confirm = false })
 
 	vim.g.gruvbox_material_better_performance = 1
@@ -78,17 +67,7 @@ do
 	require("mini.icons").setup()
 	require("mini.statusline").setup()
 	require("oil").setup()
-
-	local parsers = { "lua", "rust", "slint", "html", "css", "javascript" }
-	require("nvim-treesitter").install(parsers)
-
-	vim.api.nvim_create_autocmd("FileType", {
-		callback = function(ev)
-			if pcall(vim.treesitter.start, ev.buf) then
-				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-			end
-		end,
-	})
+	require("tree-sitter-manager").setup({ auto_install = true })
 end
 
 -- Plugins (deferred)
