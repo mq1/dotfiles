@@ -20,7 +20,7 @@ hi Normal ctermbg=NONE guibg=NONE
 
 " ui
 set number relativenumber
-set cursorline signcolumn=yes title
+set cursorline title
 set laststatus=2 showcmd
 set belloff=all
 set list listchars=tab:»\ ,trail:·,nbsp:␣
