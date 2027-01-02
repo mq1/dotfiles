@@ -1,0 +1,155 @@
+vim9script
+
+set encoding=utf-8
+filetype plugin indent on
+syntax enable
+
+# globals
+g:mapleader = ' '
+g:maplocalleader = ' '
+
+# built-in packages
+packadd! comment
+packadd! hlyank
+packadd! matchit
+packadd! editorconfig
+
+# set up vim-plug
+const plug_path = expand('~/.vim/autoload/plug.vim')
+if !filereadable(plug_path)
+    silent execute '!curl -fLo ' .. shellescape(plug_path) .. ' --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+# plugins
+plug#begin()
+    Plug 'sainnhe/gruvbox-material'
+    Plug 'itchyny/lightline.vim'
+    Plug 'vim-fuzzbox/fuzzbox.vim'
+    Plug 'LunarWatcher/auto-pairs'
+    Plug 'airblade/vim-gitgutter'
+    Plug 'itchyny/vim-gitbranch'
+    Plug 'tpope/vim-vinegar'
+    Plug 'yegappan/lsp'
+
+    # languages
+    Plug 'rust-lang/rust.vim'
+    Plug 'slint-ui/vim-slint'
+plug#end()
+
+# colors & theme
+set termguicolors background=dark
+g:gruvbox_material_better_performance = 1
+colorscheme gruvbox-material
+
+# ui
+set number relativenumber
+set cursorline signcolumn=yes title
+set laststatus=2 noshowmode showcmd
+set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·,nbsp:␣
+
+# editing & indentation
+set expandtab tabstop=4 softtabstop=4 shiftwidth=4 autoindent
+set backspace=indent,eol,start
+set wrap linebreak
+set scrolloff=8 sidescrolloff=8 smoothscroll
+
+# search
+set ignorecase smartcase incsearch hlsearch
+
+# buffers, files & undo
+set noswapfile hidden autoread
+set updatetime=300
+const undo_dir = expand('~/.vim/undo')
+if !isdirectory(undo_dir)
+    mkdir(undo_dir, 'p', 0o700)
+endif
+&undodir = undo_dir
+set undofile
+
+# input & splits
+set splitright splitbelow
+set mouse=a
+set clipboard^=unnamed,unnamedplus
+set timeoutlen=500 ttimeout ttimeoutlen=10
+set keyprotocol=
+&term = &term # prevent terminal keyprotocol sequences from clashing with <Esc>
+
+# plugin settings
+g:fuzzbox_mappings = 0
+
+# statusline
+def g:LspProgressStatus(): string
+    return get(g:, 'LspProgress', {})
+        ->values()
+        ->mapnew((_, v) => $'[{v.serverName}] {v.title}' .. (v.percentage >= 0 ? $' {v.percentage}%' : ''))
+        ->join(' | ')
+enddef
+
+g:lightline = {
+    colorscheme: 'gruvbox_material',
+    active: {
+        left: [['mode', 'paste'], ['gitbranch', 'readonly', 'filename', 'modified', 'lsp_progress']]
+    },
+    component_function: {
+        gitbranch: 'gitbranch#name',
+        lsp_progress: 'LspProgressStatus'
+    }
+}
+
+# keybindings
+nnoremap <silent> <Esc> <Cmd>nohlsearch<CR>
+nnoremap <Leader><Leader> <C-^>
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+nnoremap <Leader>b <Cmd>FuzzyBuffers<CR>
+nnoremap <Leader>f <Cmd>FuzzyFiles<CR>
+nnoremap <Leader>g <Cmd>FuzzyGrep<CR>
+nnoremap grn <Cmd>LspRename<CR>
+nnoremap gd <Cmd>LspGotoDefinition<CR>
+
+# lsp config
+var lsp_opts = {
+    ignoreMissingServer: true,
+    showInlayHints: true,
+    showDiagWithVirtualText: true,
+    diagVirtualTextAlign: 'after',
+    autoPopulateDiags: true,
+    completionMatcher: 'fuzzy',
+}
+var lsp_servers = [
+    {
+        name: 'rust_analyzer',
+        filetype: ['rust'],
+        path: 'rust-analyzer',
+        syncInit: true,
+    },
+    {
+        name: 'slint-lsp',
+        filetype: ['slint'],
+        path: 'slint-lsp',
+        syncInit: true,
+    },
+]
+
+# autocommands
+augroup vimrc
+    autocmd!
+
+    # reload externally modified files
+    autocmd FocusGained,BufEnter,CursorHold * {
+        if getcmdwintype() == ''
+            silent! checktime
+        endif
+    }
+
+    # lsp
+    autocmd User LspSetup {
+        g:LspOptionsSet(lsp_opts)
+        g:LspAddServer(lsp_servers)
+    }
+    autocmd BufWritePre *.rs,*.slint silent! LspFormat
+augroup END
+
