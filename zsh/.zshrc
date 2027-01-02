@@ -32,6 +32,6 @@ setopt HIST_IGNORE_ALL_DUPS
 
 # aliases
 alias ls="ls --color=auto"
-alias v="vim -N -u ~/.vimrc.dev"
+alias v="nvim"
 alias ctx="tail -v -n +1"
 
